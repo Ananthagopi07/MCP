@@ -9,7 +9,10 @@ import numpy as np
 mcp = FastMCP("Salary Intelligence Server")
 
 # Load trained ML pipeline
-pipeline = joblib.load("salary_model.pkl")
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+pipeline = joblib.load(os.path.join(BASE_DIR, "salary_model.pkl"))
 
 # Extract RF model for SHAP
 rf_model = pipeline.named_steps["model"]
@@ -156,4 +159,5 @@ def salary_gap_analysis(
 
 # Run MCP Server
 if __name__ == "__main__":
-    mcp.run(transport="http", host= "0.0.0.0",port=8002)
+    # mcp.run(transport="http", host= "0.0.0.0",port=8002)
+    mcp.run(transport="stdio")
